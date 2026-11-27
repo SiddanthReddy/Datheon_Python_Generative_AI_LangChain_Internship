@@ -1,0 +1,37 @@
+INVOICE
+
+Vendor Details:
+Apex Office Supplies Inc.
+124 Innovation Way, Suite 400
+Tech City, CA 94016
+Email: billing@apexsupplies.com
+Phone: (555) 234-5678
+
+Billed To:
+Quantum Analytics Corp.
+Attn: Accounts Payable
+789 Enterprise Blvd
+San Francisco, CA 94105
+
+Invoice Details:
+Invoice Number: INV-2024-00892
+Invoice Date: 2024-10-15
+Currency: USD
+
+Line Items:
+--------------------------------------------------------------------------------
+Description                           Quantity     Unit Price       Total
+--------------------------------------------------------------------------------
+Ergonomic Mesh Office Chair                 4        $249.50      $998.00
+Adjustable Standing Desk (Dual Motor)       2        $499.00      $998.00
+Wireless Ergonomic Keyboard                 5         $59.00      $295.00
+USB-C Multiport Docking Station             3         $89.00      $267.00
+--------------------------------------------------------------------------------
+
+Financial Summary:
+Subtotal: $2,558.00
+Tax Amount (8.5%): $217.43
+Total Amount Due: $2,775.43
+
+Payment Terms: Net 30
+Thank you for your business!
