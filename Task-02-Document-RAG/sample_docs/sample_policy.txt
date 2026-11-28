@@ -1,0 +1,33 @@
+# DATHEON TECHNOLOGIES - REMOTE WORK AND SECURITY POLICY (2026)
+
+## 1. Overview and Eligibility
+Datheon Technologies provides employees with flexible work arrangements to maintain a healthy work-life balance while ensuring business continuity and data security. All full-time and part-time permanent employees who have successfully completed their 90-day probationary period are eligible for remote work, subject to approval from their department manager.
+
+## 2. Core Working Hours and Availability
+Remote team members are expected to be reachable via Slack and email during core collaboration hours:
+- Core Hours: 10:00 AM to 4:00 PM Eastern Time (ET), Monday through Friday.
+- Total weekly hours: 40 hours for full-time employees.
+- Status Updates: Employees must update their Slack status when stepping away for lunch or personal appointments exceeding 30 minutes.
+
+## 3. Home Office Equipment Stipend
+To support ergonomic and productive home offices:
+- Each eligible remote employee receives an initial one-time equipment reimbursement of up to $1,000 for approved items (desk, ergonomic chair, external monitors).
+- An annual recurring stipend of $500 is provided every calendar year for peripherals, maintenance, and high-speed internet reimbursement.
+- All hardware purchases must be submitted via the Datheon Expense Portal with receipts within 30 days of purchase.
+
+## 4. Information Security and Data Protection
+Remote employees handle confidential client information and proprietary software code. The following guidelines are mandatory:
+- Virtual Private Network (VPN): Employees must always connect through the Datheon Global Secure VPN when accessing internal databases, staging environments, and source code repositories.
+- Multi-Factor Authentication (MFA): MFA via hardware token or the Datheon Authenticator App is mandatory for all cloud services.
+- Public Wi-Fi: Working from public Wi-Fi networks (cafes, airports, hotels) without active VPN encryption is strictly forbidden.
+- Screen Privacy: Privacy screen protectors are mandatory when working in public or co-working spaces.
+- Device Policy: Company laptops must never be shared with family members, friends, or unauthorized individuals.
+
+## 5. Leave Policy and Time Off
+- Paid Time Off (PTO): Full-time employees accrue 20 days of paid vacation per calendar year.
+- Sick Leave: 10 paid days of sick leave are granted annually. Sick leave exceeding 3 consecutive business days requires a physician's note.
+- Parental Leave: Up to 16 weeks of fully paid parental leave is available for primary caregivers.
+- Sabbatical: Employees with 5 or more years of continuous service are eligible for a 4-week paid sabbatical.
+
+## 6. Incident Reporting
+Any security incident, lost hardware, suspected malware infection, or unauthorized data disclosure must be reported immediately to security@datheon.internal or via the emergency hotline at +1-800-555-DATA within 2 hours of discovery.
