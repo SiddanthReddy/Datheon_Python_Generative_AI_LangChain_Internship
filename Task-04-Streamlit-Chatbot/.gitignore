@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+*.venv
+.env
+.venv/
+# Streamlit
+.streamlit/
+# OS files
+.DS_Store
+# ChromaDB persistence (ignore if accidentally added)
+chroma_db/

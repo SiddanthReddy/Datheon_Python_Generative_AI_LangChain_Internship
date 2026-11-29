@@ -1,48 +1,67 @@
 # Task 04 – Streamlit Chatbot
 
-## 1. Project Overview
-Task 04 focuses on building an interactive, real-time conversational AI application using Streamlit and LangChain. The project provides an intuitive web-based chat interface allowing users to converse naturally with a Large Language Model (LLM) powered by LangChain orchestration.
+## Project overview
 
-## 2. Problem Statement
-Many LLM chat applications suffer from clunky user interactions, including blocking latency where users must wait for entire responses to generate before seeing any feedback. Additionally, managing conversational context across stateless HTTP interactions presents challenges. This project aims to address these issues by delivering a responsive web interface that streams model outputs token-by-token while accurately maintaining conversation history and session states.
+This folder implements a **Streamlit** web UI that lets users ask natural‑language questions about the company policy documents that were indexed in **Task‑02 – Document Q&A Assistant with RAG**. The chatbot re‑uses the existing ChromaDB vector store and the LangChain‑based RAG pipeline, so no duplicate embeddings or indexes are created.
 
-## 3. Key Requirements
-- **Streamlit Chat Interface**: Modern UI utilizing Streamlit native chat elements (`st.chat_message`, `st.chat_input`) to provide a clean, user-friendly conversational experience.
-- **Streaming Token Output**: Real-time streaming response generation to reduce perceived latency and enhance user engagement.
-- **Chat Message History**: Complete tracking and rendering of previous user queries and assistant responses throughout the conversation.
-- **Session State Management**: Robust handling of conversation history and configuration parameters across Streamlit re-renders using `st.session_state`.
+## Features
+- Clean, professional chat interface built with Streamlit.
+- Conversation history stored in `st.session_state`.
+- Loading spinner while the Gemini model generates an answer.
+- Source citations (filename and page) displayed under every response.
+- Sidebar with a brief description and a **Clear chat** button.
+- Uses the same `.env` configuration (Gemini API key, optional `CHROMA_DB_PATH`).
 
-## 4. Technologies
-- **Python**: Core programming language.
-- **Streamlit**: Web application framework for the user interface and state management.
-- **LangChain**: Framework for LLM integration, prompt templates, and streaming response callbacks/handlers.
+## Folder structure
+```
+Task-04-Streamlit-Chatbot/
+├─ app.py               # Streamlit entry point
+├─ requirements.txt     # Python dependencies
+├─ .gitignore           # Ignored files for this task
+├─ .env.example         # Template for required environment variables
+├─ src/
+│   ├─ __init__.py
+│   └─ chatbot.py       # Thin wrapper around Task‑02 RAG implementation
+└─ tests/
+    ├─ __init__.py
+    └─ test_chatbot.py # Unit tests with mocked RAG responses
+```
 
-## 5. Suggested Project Workflow
-1. **Environment Setup**: Set up virtual environment and configure required API keys.
-2. **UI & Session Initialization**: Initialize Streamlit layout and setup `st.session_state` to persist message histories across runs.
-3. **LangChain & LLM Integration**: Configure the LangChain chat model with streaming callback support.
-4. **Input & Response Handling**: Capture user inputs via `st.chat_input`, display the query, and trigger streaming responses.
-5. **Testing & Evaluation**: Validate context retention, conversational flow, edge cases (e.g. empty messages, session reset), and UI responsiveness.
-
-## 6. Installation and Execution Instructions *(To Be Finalized)*
-> **Note:** The following instructions are provisional and will be finalized once implementation dependencies are established.
-
-### Prerequisites
-- Python 3.9+ installed
-- Virtual environment tool (`venv` or `conda`)
-
-### Provisional Setup
+## Installation
 ```bash
-# Navigate to the project directory
+# From the repository root
 cd Task-04-Streamlit-Chatbot
-
-# Create and activate virtual environment (provisional)
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-
-# Install dependencies (to be finalized)
+python3 -m venv .venv   # Create an isolated virtual environment
+source .venv/bin/activate
 pip install -r requirements.txt
+```
 
-# Run the Streamlit application (to be finalized)
+Copy the example environment file and fill in your Gemini API key:
+```bash
+cp .env.example .env
+# Edit .env and set GEMINI_API_KEY (and optionally CHROMA_DB_PATH)
+```
+The default `CHROMA_DB_PATH` points to the vector store created by Task‑02, so you normally **do not** need to change it.
+
+## Running the application
+```bash
 streamlit run app.py
 ```
+The app will be served at `http://localhost:8501`. Open that URL in a browser, type a question in the input box at the bottom, and see the answer together with source citations.
+
+## Example questions
+- "What is the company's remote work policy?"
+- "How many days of annual leave are provided?"
+- "What is the equipment reimbursement limit?"
+
+## Testing
+Automated tests are located in `tests/`. They mock the RAG backend so no live Gemini calls are made.
+```bash
+pytest -q
+```
+All tests should pass (expected exit code 0).
+
+## Troubleshooting
+- **Missing API key** – ensure `GEMINI_API_KEY` is set in `.env`.
+- **Vector store not found** – verify that Task‑02 indexing has been run and that the `CHROMA_DB_PATH` points to the correct directory.
+- **Streamlit version** – the app uses `st.chat_message` and `st.chat_input` introduced in Streamlit 1.30. If you are on an older version, the fallback rendering will still work, but upgrade is recommended.
