@@ -4,6 +4,25 @@
 
 This folder implements a **Streamlit** web UI that lets users ask natural‑language questions about the company policy documents that were indexed in **Task‑02 – Document Q&A Assistant with RAG**. The chatbot re‑uses the existing ChromaDB vector store and the LangChain‑based RAG pipeline, so no duplicate embeddings or indexes are created.
 
+**Python version:** 3.11
+
+## Technologies
+
+- `streamlit`
+- `langchain`
+- `chromadb`
+- `google-genai`
+- `python-dotenv`
+
+## Reuse of Task‑02 RAG implementation
+
+The chatbot reuses the Document RAG implementation from **Task‑02 – Document Q&A Assistant**. It loads the same ChromaDB vector store, so no new embeddings or indexes are created. The default ChromaDB directory is:
+
+```
+../Task-02-Document-RAG/chroma_db/
+```
+(Verified in `Task-04-Streamlit-Chatbot/src/chatbot.py` where `DEFAULT_CHROMA_DIR` is imported from Task‑02 config.)
+
 ## Features
 - Clean, professional chat interface built with Streamlit.
 - Conversation history stored in `st.session_state`.

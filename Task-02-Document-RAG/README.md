@@ -4,6 +4,17 @@ A production‑grade **Document Q&A Assistant** powered by LangChain, Google Gem
 
 This application allows users to ask questions against a corpus of PDF and TXT documents. Answers are strictly grounded in the retrieved document context, cite exact source filenames and page numbers, and explicitly refuse to hallucinate when answers are unavailable in the source corpus.
 
+## Python version
+
+Python 3.11
+
+## Technologies
+
+- `langchain`
+- `chromadb`
+- `google-genai`
+- `python-dotenv`
+
 ---
 
 ## 1. System Architecture
